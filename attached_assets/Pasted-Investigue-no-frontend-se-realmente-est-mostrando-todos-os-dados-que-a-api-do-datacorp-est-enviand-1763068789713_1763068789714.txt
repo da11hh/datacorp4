@@ -1,0 +1,133 @@
+Investigue no frontend se realmente está mostrando todos os dados que a api do datacorp está enviando e está mostrando no frontend por favor. Então compare o que o datacorp envia em comparação o que você vê no frontend porque acredito que tem invofrmçãoes que não está mostrando
+
+8 minutes ago
+Optimized Agent memory
+
+Decided on data comparison strategy (4 seconds)
+Excelente ponto! Vou fazer uma investigação completa comparando exatamente o que a API Bigdatacorp retorna versus o que está sendo exibido no frontend. Deixe-me primeiro capturar a resposta completa da API e depois analisar todos os componentes do frontend.
+
+
+Show 3 more
+
+Installed jq for parsing
+Preciso instalar o jq para analisar o JSON. Deixe-me fazer isso:
+
+
+Show 3 more
+
+Compared API response structure
+Perfeito! Agora vou analisar a estrutura completa da API:
+
+
+Show 3 more
+
+Decided on API data utilization (19 seconds)
+Excelente! Agora tenho a estrutura completa. Vou chamar o arquiteto para fazer uma análise profunda comparando o que a API retorna versus o que está sendo exibido:
+
+
+Executed cat > /tmp/api_analysis.txt << 'EOF' === ANÁLISE COMPLETA DA API BIGDATACORP === CAMPOS DISPONÍVEIS NA API: 1. NÍVEL ROOT (payload): - ElapsedMilliseconds - Evidences - QueryDate - QueryId - Result - Status 2. NÍVEL Result[0].Processes: - FirstLawsuitDate ✅ EXIBIDO - Last180DaysLawsuits ❌ NÃO EXIBIDO - Last30DaysLawsuits ❌ NÃO EXIBIDO - Last365DaysLawsuits ❌ NÃO EXIBIDO - Last90DaysLawsuits ❌ NÃO EXIBIDO - LastLawsuitDate ✅ EXIBIDO - Lawsuits (array) ✅ EXIBIDO - TotalLawsuits ✅ EXIBIDO - TotalLawsuitsAsAuthor ✅ EXIBIDO - TotalLawsuitsAsDefendant ✅ EXIBIDO - TotalLawsuitsAsOther ✅ EXIBIDO 3. CADA PROCESSO (Lawsuit) TEM 39 CAMPOS: ✅ Exibidos atualmente: - Number (como ProcessNumber) - CourtType - Status - CourtName (como Court) - Value - MainSubject (como Subject) ❌ NÃO EXIBIDOS (MUITOS CAMPOS IMPORTANTES): - Type (TIPO DO PROCESSO) - Judge (JUIZ) - State (ESTADO) - JudgingBody (ÓRGÃO JULGADOR) - CourtLevel (INSTÂNCIA) - CourtDistrict (COMARCA) - Parties (PARTES DO PROCESSO - array com múltiplas partes) - Updates (MOVIMENTAÇÕES - array com histórico completo) - Decisions (DECISÕES - array) - Petitions (PETIÇÕES - array) - NoticeDate - CaptureDate - CloseDate - LastMovementDate - LastUpdate - ResJudicataDate - RedistributionDate - PublicationDate - LawSuitAge (IDADE DO PROCESSO) - NumberOfParties (QUANTIDADE DE PARTES) - NumberOfUpdates (QUANTIDADE DE MOVIMENTAÇÕES) - NumberOfPages - NumberOfVolumes - InferredCNJSubjectName - InferredBroadCNJSubjectName - InferredCNJProcedureTypeName - AverageNumberOfUpdatesPerMonth CAMPOS ESPECIALMENTE IMPORTANTES NÃO EXIBIDOS: 1. Parties (Partes do processo) - CRÍTICO para entender quem está processando quem 2. Updates (Movimentações) - CRÍTICO para acompanhar andamento 3. Decisions (Decisões) - CRÍTICO para ver resultados 4. Judge (Juiz) 5. Last30/90/180/365DaysLawsuits - IMPORTANTE para análise de tendências 6. Type (Tipo do processo) 7. LawSuitAge (Idade do processo) EOF cat /tmp/api_analysis.txt
+
+Analyzed API data versus frontend display
+
+Decided on frontend display improvements (5 seconds)
+🔍 INVESTIGAÇÃO COMPLETA - RESULTADO
+⚠️ CONFIRMADO: O Frontend NÃO está mostrando a maioria dos dados!
+Você estava absolutamente certo! Após analisar a estrutura completa da API Bigdatacorp, descobri que apenas 20% dos dados estão sendo exibidos.
+
+📊 COMPARAÇÃO: API vs Frontend
+✅ O que ESTÁ sendo exibido:
+Aba Resumo:
+
+Total de processos
+Processos como Autor/Réu/Outro
+Primeira e última data de processo
+Status, Risk Score (do sistema)
+Aba Processos (por processo):
+
+Número do processo
+Tipo de tribunal
+Status
+Tribunal
+Data de distribuição ❌ ERRO: Este campo não existe na API!
+Valor
+Assunto
+❌ DADOS CRÍTICOS que NÃO estão sendo exibidos:
+1. Análise Temporal (Nível Processes)
+Last30DaysLawsuits - Processos nos últimos 30 dias
+Last90DaysLawsuits - Processos nos últimos 90 dias
+Last180DaysLawsuits - Processos nos últimos 6 meses
+Last365DaysLawsuits - Processos no último ano
+↳ IMPACTO: Impossível identificar tendências recentes de litígio!
+2. Dados Essenciais por Processo (33 de 39 campos ocultos!)
+CRÍTICOS para análise jurídica:
+
+✋ Parties (array) - TODAS AS PARTES DO PROCESSO
+Nome, CPF/CNPJ, Tipo (Autor/Réu/Advogado)
+Polaridade (Ativo/Passivo/Neutro)
+OAB dos advogados
+📝 Updates (array) - HISTÓRICO DE MOVIMENTAÇÕES
+Conteúdo da movimentação
+Data de publicação
+Data de captura
+⚖️ Decisions (array) - DECISÕES JUDICIAIS
+Data da decisão
+Conteúdo da decisão
+📄 Petitions (array) - PETIÇÕES
+Metadados importantes:
+
+Judge - Juiz responsável
+Type - Tipo do processo (ex: "TERMO CIRCUNSTANCIADO")
+State - Estado (UF)
+JudgingBody - Órgão julgador (ex: "JUIZO DA VARA UNICA...")
+CourtLevel - Instância (1ª, 2ª, etc.)
+CourtDistrict - Comarca
+LawSuitAge - Idade do processo em dias
+NumberOfParties - Quantidade de partes
+NumberOfUpdates - Quantidade de movimentações
+LastMovementDate - Data da última movimentação
+LastUpdate - Data da última atualização
+CloseDate - Data de encerramento
+NoticeDate - Data de notificação
+InferredCNJSubjectName - Assunto CNJ inferido
+InferredBroadCNJSubjectName - Assunto CNJ amplo
+🎯 RECOMENDAÇÕES DO ARQUITETO
+Prioridade ALTA - Implementar Agora:
+Aba Resumo - Adicionar:
+
+Gráfico de tendência temporal (30/90/180/365 dias)
+Métricas rápidas: idade média dos processos, total de movimentações
+Aba Processos - Expandir cada card com:
+
+Cabeçalho: Type, Judge, State, CourtLevel, CourtDistrict
+Seção Partes: Lista de todas as partes (Autor, Réu, Advogados, MP, etc.)
+Seção Movimentações: Timeline cronológica das Updates
+Seção Decisões: Lista de decisões judiciais com datas
+Novas Abas (opcional):
+
+"Partes" - Visualização dedicada
+"Movimentações" - Timeline completa
+"Decisões" - Histórico de decisões
+📋 EXEMPLO CONCRETO (CPF 123.456.789-09)
+O que você VÊ agora:
+
+"46 processos"
+Número, tribunal, status, valor
+O que você NÃO VÊ (mas está disponível):
+
+✋ 5 partes no primeiro processo (Juiz, Autora, Réu, Advogado, MP)
+📝 65 movimentações nesse processo
+⚖️ 1 decisão: "HOMOLOGO A TRANSACAO PENAL..."
+👨‍⚖️ Juiz: SIRLENE DANIELA PUHL
+📍 Comarca: SÃO DOMINGOS/SC
+📊 2800 dias de idade do processo
+E muito mais...
+🚀 PRÓXIMO PASSO
+Você quer que eu implemente essas melhorias?
+
+Posso criar:
+
+✅ Análise temporal no resumo
+✅ Cards expandíveis com Partes, Movimentações e Decisões
+✅ Correção do campo "DistributionDate" (que não existe)
+✅ Exibição de Judge, Type, State, etc.
+Isso transformará o sistema em uma ferramenta MUITO mais poderosa para análise de risco jurídico!
